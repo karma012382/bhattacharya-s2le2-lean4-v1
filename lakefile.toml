@@ -1,0 +1,10 @@
+name = "balanced_grid"
+version = "1.0.0"
+defaultTargets = ["BalancedGrid"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "BalancedGrid"
