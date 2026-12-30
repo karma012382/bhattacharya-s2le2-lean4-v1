@@ -1,8 +1,8 @@
 # Bhattacharya's Balanced Grid Coloring Conjecture for s_2(m) <= 2 (All n): Axiom-Free Lean 4 Proof
 
-Status: **v1.0.0** (public prior-art baseline checked **25 December 2026**)
+Status: **v1.0.0**
 
-This self-contained cleanroom archive provides a complete, Mathlib-free, **axiom-free** (`#print axioms` reports an empty axiom list `[]`, using none of `propext`, `Classical.choice`, or `Quot.sound`) Lean 4 proof of Bhattacharya's 2-adic valuation conjecture for balanced grid colorings across the entire `s_2(m) <= 2` or `s_2(n) <= 2` regime, with no gap restriction on the binary exponents.
+This archive provides a complete, Mathlib-free, **axiom-free** (`#print axioms` reports an empty axiom list `[]`, using none of `propext`, `Classical.choice`, or `Quot.sound`) Lean 4 proof of Bhattacharya's 2-adic valuation conjecture for balanced grid colorings across the entire `s_2(m) <= 2` or `s_2(n) <= 2` regime, with no gap restriction on the binary exponents.
 
 Let $B(m, n)$ denote the number of black/white colorings of a $2m \times 2n$ grid such that every row contains $n$ black cells and every column contains $m$ black cells (OEIS [A376935](https://oeis.org/A376935); fixed column $m = 6$ is OEIS [A172558](https://oeis.org/A172558)). Let $s_2(x)$ denote the binary digit sum (Hamming weight) of $x$, and let $v_2(x)$ denote the 2-adic valuation of $x$ (the largest exponent $e$ with $2^e \mid x$). Bhattacharya conjectured that
 
@@ -21,9 +21,9 @@ All public definitions and theorem statements are exposed directly in [`Balanced
 3. **Definition-independent public statements (`bhattacharya_two_pow_independent`, `bhattacharya_s2_le_two_independent`)**: Restate Theorems 1 and 2 directly in terms of any duplicate-free list enumeration $L$ of balanced $2m \times 2n$ colorings `G : Nat -> Nat -> Bool` (`EnumeratesBalancedGrids m n L`, proved to exist for all $m, n$ in `exists_balanced_grid_enumeration`) and any function `s : Nat -> Nat` satisfying the standard binary digit-sum recurrence (`s 0 = 0`, `s (2k) = s k`, `s (2k + 1) = s k + 1`), using only core divisibility `∣`.
 4. **General sparse binary-exponent theorem (`bhattacharya_sparse`, `bhattacharya_three_pow`, `lemma_gap`, `bhattacharya_pow2`)**: For any $h \ge 1$ and strictly decreasing exponents $e_0 > e_1 > \dots > e_{h-1}$ satisfying $e_i - e_{i+1} \ge (h - 1 - i)\, s_2(n)$ (so $e_0 - e_1 \ge (h - 1) s_2(n)$, ..., $e_{h-2} - e_{h-1} \ge s_2(n)$), $v_2(B(\sum 2^{e_i}, n)) = h\, s_2(n)$ (Theorem S), strictly tightening the gap threshold $h\, s_2(n) + 1$ of Beluhov's Proposition 3.1.
 
-## Priority Claim and Prior-Art Baseline
+## Relation to Prior Work
 
-**Priority claim**: As of 25 December 2026, this work establishes a strict generalization of Beluhov's Theorems 1.1, 1.2, and Proposition 3.1 in *Powers of 2 in Balanced Grid Colourings*, *Enumerative Combinatorics and Applications* 6:1 (2026), Article #S2R3 ([arXiv:2504.21451](https://arxiv.org/abs/2504.21451)), which proved Bhattacharya's conjecture for $m = 2^k$ and $m = 2^k + 1$ (all $n$) and for sufficiently sparse exponents (Proposition 3.1), and identified $m = 6$ as the smallest open column (Section 9); see also Beluhov, *ECA* 6:2 (2026), Article #S2R15 ([arXiv:2506.12789](https://arxiv.org/abs/2506.12789)). Prior-art verification completed on 25 December 2026 across arXiv, OpenAlex, Zenodo, GitHub repositories and global code indexes, Sourcegraph, and public Lean 4 formalization collections found zero prior proofs or formalizations of the gap-free $s_2(m) \le 2$ (all $a > b$, all $n$) theorem.
+This generalizes Beluhov's Theorems 1.1, 1.2, and Proposition 3.1 in *Powers of 2 in Balanced Grid Colourings*, *Enumerative Combinatorics and Applications* 6:1 (2026), Article #S2R3 ([arXiv:2504.21451](https://arxiv.org/abs/2504.21451)), which proved Bhattacharya's conjecture for $m = 2^k$ and $m = 2^k + 1$ (all $n$) and for sufficiently sparse exponents (Proposition 3.1), and identified $m = 6$ as the smallest open column (Section 9); see also Beluhov, *ECA* 6:2 (2026), Article #S2R15 ([arXiv:2506.12789](https://arxiv.org/abs/2506.12789)). To our knowledge, the gap-free $s_2(m) \le 2$ theorem (all $a > b$, all $n$) has not been proved or formalized before.
 
 Released by KΛRMA Research. First public release: 25 December 2026 (UTC), doi:10.5281/zenodo.25632942. Contact: KARMA082@proton.me.
 
@@ -86,7 +86,7 @@ Because `verify.py` ignores `.lake/` and `lake-manifest.json`, running `python v
 
 ## Archive Layout
 
-- `README.md`: Overview, priority claim, proved vs. open scope, and verification instructions
+- `README.md`: Overview, relation to prior work, proved vs. open scope, and verification instructions
 - `PROOFS.md`: Self-contained mathematical proof overview and theorem-to-module correspondence table
 - `BalancedGrid.lean`: Library root module
 - `BalancedGrid/PublicTheorem.lean`: Transparent definitions (`IsBalancedGrid`, `EnumeratesBalancedGrids`, `B_eq_unfolded`, `V2_iff_dvd`, `s2_unique`) and public theorem signatures
