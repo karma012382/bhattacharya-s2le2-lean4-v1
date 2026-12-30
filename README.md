@@ -61,3 +61,5 @@ To build the library separately, run `lake build BalancedGrid`.
 KΛRMA Research · [First edition](https://doi.org/10.5281/zenodo.25632942) · KARMA082@proton.me
 
 See [`CITATION.cff`](CITATION.cff) (version `1.0.1`, author `KΛRMA Research`). Documentation and proof expositions are licensed under CC BY 4.0 International; Lean 4 formalization files and Python verification code are licensed under the MIT License (see [`LICENSE`](LICENSE)).
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
