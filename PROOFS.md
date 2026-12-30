@@ -1,6 +1,6 @@
-# Self-Contained Mathematical Proof Overview
+# Proofs for balanced grid colorings
 
-This document gives a complete, self-contained mathematical exposition of the theorems formalized without axioms in the `BalancedGrid` Lean 4 library, together with a module-by-module correspondence table and a precise boundary comparison with prior literature.
+Sections 2 and 3 give the constant-term and rotation arguments. Section 5 lists the corresponding Lean 4 declarations.
 
 ## 1. Definitions and Notation
 
@@ -90,13 +90,13 @@ Since $v_2(\mathrm{CT}(A)) = 1$ and (by induction on $r$) $v_2(\mathrm{CT}(A^r))
 
 $$v_2(B(m, n)) = s_2(m) + s_2(m) = 2\, s_2(m) \qquad \text{when } s_2(n) = 2.$$
 
-For $s_2(n) = 1$, the same folding modulo $2$ gives $\mathrm{CT}(A^m) \equiv \mathrm{CT}(A)\,\mathrm{CT}(A^r) \equiv 1 \pmod 2$ (`exact0`), recovering $v_2(B(m, n)) = s_2(m)$. Applying transpose symmetry $B(m, n) = B(n, m)$ completes `bhattacharya_s2_le_two` and `bhattacharya_two_pow` for all $b < a$ and all $n \ge 0$, with zero gap restriction.
+For $s_2(n) = 1$, the same folding modulo $2$ gives $\mathrm{CT}(A^m) \equiv \mathrm{CT}(A)\,\mathrm{CT}(A^r) \equiv 1 \pmod 2$ (`exact0`), recovering $v_2(B(m, n)) = s_2(m)$. Applying transpose symmetry $B(m, n) = B(n, m)$ completes `bhattacharya_s2_le_two` and `bhattacharya_two_pow` for all $b < a$ and all $n \ge 0$.
 
 ---
 
 ## 3. Part II: General $h$-Term Sparse Binary-Exponent Theorem (Lemma G and Theorem S)
 
-The library also includes the complete axiom-free formalization of the rotation-orbit method (`BalancedGrid/Norm.lean`, `BalancedGrid/Pow2.lean`, `BalancedGrid/Sparse.lean`), which covers sparse binary expansions of arbitrary digit sum $h = s_2(m) \ge 3$:
+The rotation-orbit method (`BalancedGrid/Norm.lean`, `BalancedGrid/Pow2.lean`, `BalancedGrid/Sparse.lean`) covers sparse binary expansions of arbitrary digit sum $h = s_2(m) \ge 3$:
 
 1. **First-column normalization (`BalancedGrid/Norm.lean`)**: Fixing the first column to $1^n 0^n$ yields $B(M+1, n) = \binom{2n}{n}\, D(M+1, n)$.
 2. **Power-of-two case (`BalancedGrid/Pow2.lean`)**: Applying the involution $x \mathbin{\Vert} y \mapsto \bar{y} \mathbin{\Vert} \bar{x}$ simultaneously to all columns shows that $D(2^k, n)$ has the same parity as the fixed-point count $E_1(2^k)^n$, which is odd. Together with Kummer's theorem, this proves $v_2(B(2^k, n)) = s_2(n)$ (`bhattacharya_pow2`).
@@ -109,25 +109,24 @@ The library also includes the complete axiom-free formalization of the rotation-
 
 ---
 
-## 4. Exact Scope Comparison and Remaining Open Boundary
+## 4. Relation to Beluhov and the open case
 
 1. **Relation to Beluhov (ECA 2026, arXiv:2504.21451)**:
    - Beluhov's Theorem 1.1 and Theorem 1.2 prove the conjecture for $m = 2^k$ and $m = 2^k + 1$ (and by symmetry $n = 2^k, 2^k + 1$).
    - Beluhov's Proposition 3.1 (arXiv v1 Proposition 1), combined with transpose symmetry, covers sparse $h$-term $m$ where every adjacent exponent gap satisfies $e_i - e_{i+1} \ge h\, s_2(n) + 1$ (for instance, $(258, 7)$ already lies in Proposition 3.1).
    - Theorem S (`bhattacharya_sparse`) strictly lowers the gap threshold from $h\, s_2(n) + 1$ to $(h - 1 - i)\, s_2(n)$ (for $h = 2$: from $2 s_2(n) + 1$ to $s_2(n)$; relative to the closure of Beluhov's Theorems 1.1, 1.2, Proposition 3.1, and repeated Lemma 3.1, the minimal new cells under Theorem S are $(10, 6)$ for $h = 2$ and $(69, 6)$ for $h = 3$, while $(18, 7)$ is an additional $h = 2$ example directly checked numerically in `verify.py` via $B(18, 7) \equiv 64 \pmod{512}$, $v_2 = 6$). Because $(10, 6)$, $(18, 7)$, and $(69, 6)$ all satisfy $\min(s_2(m), s_2(n)) = 2$, they also fall under Part I; the smallest cell covered by Theorem S alone (with $s_2(m), s_2(n) \ge 3$, outside both Part I and Beluhov's Proposition 3.1) is $(521, 7)$, where $521 = 2^9 + 2^3 + 1$.
    - Part I (`bhattacharya_two_pow`, `bhattacharya_s2_le_two`) removes the gap restriction completely for all $s_2(m) \le 2$ or $s_2(n) \le 2$, settling every small-gap two-term family including the entire infinite column $m = 6$ (Beluhov, Section 9).
-2. **Remaining open region**:
-   - The conjecture remains open as a general statement for infinite families with $s_2(m) \ge 3$ and $s_2(n) \ge 3$ such that **neither $(m, n)$ nor its transpose $(n, m)$** satisfies Theorem S — in particular, the smallest unresolved infinite column is $m = 7$ (by contrast, pairs such as $(6, 69)$ are covered both by transpose symmetry from $(69, 6)$ under Theorem S and directly by `bhattacharya_s2_le_two`).
-   - The minimal pair outside the hypotheses of the theorems in this release (`s_2(m) <= 2 or s_2(n) <= 2` and Theorem S) is $(m, n) = (7, 7)$ (formally recorded as outside `s_2(m) <= 2 or s_2(n) <= 2` in `scope_boundary_6_7_vs_7_7`). This single cell is already known numerically: $B(7, 7)$ and $v_2(B(7, 7)) = 9$ are verified in OEIS A058527, A172559, and Beluhov (Section 1, checking $m = 7, n \le 30$); what remains open is the infinite column $m = 7$ and the general regime $s_2(m), s_2(n) \ge 3$.
+2. **Open case.** The remaining problem is to prove the conjecture for $s_2(m),s_2(n)\ge3$ when Theorem S applies in neither order. The smallest such pair is $(7,7)$ (`scope_boundary_6_7_vs_7_7` records the digit-sum comparison). The value $v_2(B(7,7))=9$ is known numerically (OEIS [A058527](https://oeis.org/A058527) and [A172559](https://oeis.org/A172559), Beluhov, Section 1, for $m=7,n\le30$). The first open column is $m=7$. The pair $(6,69)$ follows both from Part I and by transposing $(69,6)$ in Theorem S.
 
 ---
 
-## 5. Axiom-Free Formalization Architecture and Module Map
+## 5. Lean modules
 
-To keep `#print axioms` strictly empty (`[]`) with no dependence on `propext`, `Classical.choice`, `Quot.sound`, or Mathlib:
-- Custom arithmetic reflection tactics (`nring`, `lin`) in `BalancedGrid/Arith.lean` normalize natural-number polynomial identities and linear inequalities via kernel `decide`, avoiding `omega` and `simp` lemmas that introduce `propext`.
-- `set_option genInjectivity false` is used on `PE` so Lean does not auto-generate `propext`-using `injEq` theorems.
-- Laurent monomials in `BalancedGrid/Poly.lean` are encoded constructively as pairs `(u, v)` of natural-number exponent vectors with constant-term extraction `u = v`, avoiding integers, subtraction, quotients, and function extensionality.
+The formalization uses Lean 4 without Mathlib and has an empty axiom list.
+
+- The reflection tactics `nring` and `lin` in `BalancedGrid/Arith.lean` normalize natural-number polynomial identities and linear inequalities via kernel `decide`.
+- The declaration of `PE` sets `genInjectivity` to `false` to suppress automatic `injEq` theorems.
+- Laurent monomials in `BalancedGrid/Poly.lean` are pairs `(u, v)` of natural-number exponent vectors. The constant term corresponds to `u = v`.
 
 | Module | Namespace | Key Definitions / Theorems | Mathematical Role |
 |---|---|---|---|

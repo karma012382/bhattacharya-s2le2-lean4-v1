@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, proofs, or verification suite, please cite this release as below."
 title: "Bhattacharya's Balanced Grid Coloring Conjecture for s_2(m) <= 2 (All n): Axiom-Free Lean 4 Proof"
 type: software
-version: "1.0.0"
-date-released: "2026-12-25"
+version: "1.0.1"
+date-released: "2026-12-30"
 doi: "10.5281/zenodo.25632942"
 license: [MIT, CC-BY-4.0]
 authors:
@@ -11,7 +11,7 @@ authors:
 contact:
   - name: "KΛRMA Research"
     email: "KARMA082@proton.me"
-abstract: "Self-contained, Mathlib-free, zero-axiom Lean 4 formalization proving Bhattacharya's 2-adic valuation conjecture v_2(B(m, n)) = s_2(m) * s_2(n) for all balanced 2m x 2n black/white grid colorings with s_2(m) <= 2 or s_2(n) <= 2 (in particular v_2(B(2^a + 2^b, n)) = 2 * s_2(n) for all b < a and all n without gap restriction, settling Beluhov's open column m = 6), together with the general sparse-exponent Theorem S, self-contained mathematical proofs, and a standalone zero-float Python standard-library verification suite."
+abstract: "We prove Bhattacharya's formula v_2(B(m, n)) = s_2(m) s_2(n) whenever either binary digit sum is at most two. In particular, the formula holds for m = 2^a + 2^b for every a > b >= 0 and every n >= 0. Theorem S gives a sufficient condition on the gaps between successive exponents for arbitrary digit sums. The proofs are formalized in Lean 4 without axioms."
 keywords:
   - "combinatorics"
   - "balanced grid colorings"
